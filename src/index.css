@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  /* Option I: Swiss-Editorial Fiduciary Palette */
+  --color-navy: #0A3161;
+  --color-navy-deep: #072245;
+  --color-red: #B31942;
+  --color-red-dark: #8F1233;
+  --color-white: #FFFFFF;
+  --color-off-white: #F5F7FA;
+  --color-ink: #0A3161;
+  --color-slate-muted: #4A5A70;
+  --color-border-hairline: #D8E0EB;
+
+  /* Option II: Obsidian, Ivory Parchment & Champagne Brass Palette */
+  --color-obsidian: #0D1117;
+  --color-obsidian-soft: #141A23;
+  --color-parchment: #F6F3EC;
+  --color-parchment-deep: #EAE4D7;
+  --color-ivory: #FAF8F3;
+  --color-brass: #C59B5F;
+  --color-brass-dark: #9D7740;
+  --color-charcoal: #18181B;
+  --color-stone-muted: #57534E;
+  --color-ledger-border: #DDD6C8;
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-navy);
+    background-color: var(--color-off-white);
+    scroll-behavior: auto; /* Lenis + GSAP ScrollTrigger handle smooth scroll */
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Option II Typography Override Container */
+.theme-ledger {
+  font-family: var(--font-jakarta);
+  color: var(--color-charcoal);
+  background-color: var(--color-parchment);
+}
+
+.theme-ledger h1,
+.theme-ledger h2,
+.theme-ledger h3,
+.theme-ledger .font-display {
+  font-family: var(--font-editorial);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Faint tactile editorial film grain overlay */
+.film-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Slow infinite text marquee between sections */
+@keyframes editorial-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-editorial-marquee {
+  animation: editorial-marquee 38s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-editorial-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-editorial-marquee {
+    animation: none;
+  }
+}

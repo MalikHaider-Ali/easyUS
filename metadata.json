@@ -1,0 +1,6 @@
+{
+  "name": "easyUS Tax",
+  "description": "US cross-border tax filing, expat compliance, FBAR/FATCA reporting, and international CPA advisory for Americans abroad and foreign founders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
