@@ -34,20 +34,6 @@ const SOVEREIGN_HEADLINE_LINES = [
   '& global capital.',
 ];
 
-const QUICK_MANDATES = [
-  {
-    label: 'Expat Form 1040',
-    situationKey: 'expat-1040',
-  },
-  {
-    label: 'Streamlined Amnesty',
-    situationKey: 'streamlined-amnesty',
-  },
-  {
-    label: 'Foreign LLC 5472',
-    situationKey: 'foreign-llc-5472',
-  },
-];
 
 /**
  * Option II Hero — Sovereign Navy (#041630) & Crimson (#B31942) Editorial Split
@@ -57,7 +43,6 @@ const QUICK_MANDATES = [
  */
 export function HeroSovereignSection({
   onBookClick,
-  onSelectMandate,
   onServicesClick,
   prefersReducedMotion,
   isMobile,
@@ -230,35 +215,6 @@ export function HeroSovereignSection({
             international founders scaling US entities—structured under fixed written fees.
           </motion.p>
 
-          {/* Select Mandate to Pre-Fill Intake */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={
-              preloaderDone || prefersReducedMotion
-                ? { opacity: 1, y: 0 }
-                : { opacity: 0, y: 14 }
-            }
-            transition={{ duration: 0.7, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6"
-          >
-            <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-white/65">
-              Select Mandate to Pre-Fill Intake
-            </p>
-            <div className="mt-2.5 flex flex-wrap items-center gap-2">
-              {QUICK_MANDATES.map((mandate) => (
-                <button
-                  key={mandate.situationKey}
-                  type="button"
-                  data-cursor="Book"
-                  onClick={() => onSelectMandate(mandate.situationKey)}
-                  className="inline-flex items-center justify-center rounded-md border border-white/25 bg-white/[0.08] px-3 py-1.5 text-[11px] font-medium text-white/95 whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 hover:border-white/60 hover:bg-white/16 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  {mandate.label}
-                </button>
-              ))}
-            </div>
-          </motion.div>
-
           {/* Primary & Secondary CTAs */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
@@ -268,7 +224,7 @@ export function HeroSovereignSection({
                 : { opacity: 0, y: 16 }
             }
             transition={{ duration: 0.7, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 flex flex-wrap items-center gap-3.5"
+            className="mt-7 flex flex-wrap items-center gap-3.5"
           >
             <MagneticButton
               variant="primary"
